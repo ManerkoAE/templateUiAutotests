@@ -43,11 +43,10 @@ public class TransferBadRequestTest {
 
         Allure.step("Проверить, что сервер вернул 400 Bad Request при некорректном получателе", () -> {
             assertThat(response.statusCode())
-                    .withFailMessage("Некорректный статус-код при переводе на получателя '%s'. Ожидали %d, а получили %d. Тело ответа: %s",
+                    .withFailMessage("Некорректные данные при переводе средств %s. Ожидали %d, а получили %d.",
                             wrongRecipient,
                             HTTP_BAD_REQUEST,
-                            response.statusCode(),
-                            response.asString())
+                            response.statusCode())
                     .isEqualTo(HTTP_BAD_REQUEST);
         });
     }

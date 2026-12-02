@@ -38,7 +38,7 @@ class BankLoginTest {
         String password = TestConfig.INSTANCE.bankPassword();
         BankUser expected = BankUser.builder()
                 .id("test-user-id")
-                .username("testuser")
+                .userName("testuser")
                 .firstName("Test")
                 .lastName("User")
                 .email("test@qabank.com")
@@ -71,7 +71,7 @@ class BankLoginTest {
 
             Allure.step("Проверить коректное отображение всех данных пользователя", () -> {
                 softly.assertThat(bankUser)
-                        .as("Данные пользователя не совпадают. Ожидали %s , а получили %s  ", expected, bankUser)
+                        .withFailMessage("Данные пользователя не совпадают. Ожидали %s , а получили %s  ", expected, bankUser)
                         .usingRecursiveComparison()
                         .ignoringFields("createdAt")
                         .isEqualTo(expected);

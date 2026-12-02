@@ -16,7 +16,7 @@ public class BankSteps {
     @Step("Вызов метода /login")
     public static Response login(String username, String password) {
         BankLoginRequest body = BankLoginRequest.builder()
-                .username(username)
+                .userName(username)
                 .password(password)
                 .build();
 

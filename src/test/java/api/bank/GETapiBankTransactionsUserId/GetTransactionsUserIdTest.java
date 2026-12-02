@@ -38,19 +38,28 @@ public class GetTransactionsUserIdTest {
         Response response = BankSteps.getTransactions(userId);
 
         Allure.step("Проверить список транзакций пользователя", () -> {
-            assertThat(response.statusCode()).isEqualTo(HTTP_OK)
-                    .withFailMessage("Пользователь с таким ID не существует");
+            assertThat(response.statusCode())
+                    .withFailMessage("Пользователь с таким ID не существует.")
+                    .isEqualTo(HTTP_OK);
         });
 
         List<BankTransfer> transactions = response.jsonPath().getList("", BankTransfer.class);
 
         SoftAssertions.assertSoftly(softly -> {
             Allure.step("Проверить наличие транзакций и их корректное отображение", () -> {
-                softly.assertThat(transactions).isNotEmpty();
+                softly.assertThat(transactions)
+                        .withFailMessage("Список транзакций пуст")
+                        .isNotEmpty();
                 softly.assertThat(transactions).allSatisfy(t -> {
-                    softly.assertThat(t.getId()).isNotBlank();
-                    softly.assertThat(t.getType()).isNotBlank();
-                    softly.assertThat(t.getAmount()).isNotNull();
+                    softly.assertThat(t.getId())
+                            .withFailMessage("Id некорректный либо отсутствует")
+                            .isNotBlank();
+                    softly.assertThat(t.getType())
+                            .withFailMessage("Неправильный тип заявки")
+                            .isNotBlank();
+                    softly.assertThat(t.getAmount())
+                            .withFailMessage("Сумма введена неверно")
+                            .isNotNull();
                 });
             });
         });

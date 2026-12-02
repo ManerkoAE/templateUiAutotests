@@ -45,16 +45,31 @@ public class BankSearchTest {
 
             List<BankUser> users = response.jsonPath().getList("", BankUser.class);
             Allure.step("Проверить отображение данных пользователя", () -> {
-                softly.assertThat(users).hasSize(8);
+                int expectedUserListSize = 8;
+                softly.assertThat(users)
+                        .withFailMessage("Некорректное отображение. Ожидали %d", expectedUserListSize, users.size())
+                        .hasSize(expectedUserListSize);
                 users.forEach(user -> {
-                    softly.assertThat(user.getId()).isNotBlank();
-                    softly.assertThat(user.getUsername()).isNotBlank();
-                    softly.assertThat(user.getEmail()).contains("@");
-                    softly.assertThat(user.getAccountNumber()).isNotBlank();
+                    softly.assertThat(user.getId())
+                            .withFailMessage("Неправильный Id пользователя")
+                            .isNotBlank();
+                    softly.assertThat(user.getUserName())
+                            .withFailMessage("Некорректно введенные данные")
+                            .isNotBlank();
+                    softly.assertThat(user.getEmail())
+                            .withFailMessage("Неправильная почта")
+                            .contains("@");
+                    softly.assertThat(user.getAccountNumber())
+                            .withFailMessage("Неверный номер аккаунта")
+                            .isNotBlank();
                 });
                 JsonNode root = response.as(JsonNode.class);
-                softly.assertThat(root.isArray()).isTrue();
-                softly.assertThat(root.get(0).has("createdAt")).isTrue();
+                softly.assertThat(root.isArray())
+                        .withFailMessage("Тело ответа должно быть в формате JSON, но на самом деле: %s", root.getNodeType())
+                        .isTrue();
+                softly.assertThat(root.get(0).has("createdAt"))
+                        .withFailMessage("Первый элемент ответа должен содержать поле 'createdAt', а на самом деле: %s", root.get(0))
+                        .isTrue();
             });
         });
     }

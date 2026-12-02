@@ -30,6 +30,13 @@
         <lombok.version>1.18.34</lombok.version>
         <owner.version>1.0.12</owner.version>
         <faker.version>2.7.0</faker.version>
+        <!-- Подключение библиотек для работы с бд-->
+        <testcontainers.version>2.0.5</testcontainers.version>
+        <flyway.version>13.13.0</flyway.version>
+        <!-- Реквизиты БД для flyway-maven-plugin (переопределяются через -Ddb.url=...) -->
+        <db.url>jdbc:postgresql://localhost:5432/sandbox</db.url>
+        <db.user>sandbox</db.user>
+        <db.password>sandbox</db.password>
     </properties>
 
     <build>
@@ -91,6 +98,30 @@
                     <reportVersion>${allure.report.version}</reportVersion>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>${maven-surefire-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+<!--            <plugin>-->
+<!--                <groupId>org.flywaydb</groupId>-->
+<!--                <artifactId>flyway-database-postgresql</artifactId>-->
+<!--                <version>${flyway.version}</version>-->
+<!--                <configuration>-->
+<!--                    <url>${db.url}</url>-->
+<!--                    <user>${db.user}</user>-->
+<!--                    <password>${db.password}</password>-->
+<!--                    <locations>classpath:db/migration</locations>-->
+<!--                </configuration>-->
+<!--            </plugin>-->
         </plugins>
     </build>
 
@@ -116,7 +147,7 @@
             <artifactId>logback-classic</artifactId>
             <version>${logback.version}</version>
         </dependency>
-<!-- Wiremock -->
+        <!-- Wiremock -->
         <dependency>
             <groupId>org.wiremock</groupId>
             <artifactId>wiremock-standalone</artifactId>
@@ -199,6 +230,44 @@
             <groupId>io.rest-assured</groupId>
             <artifactId>json-schema-validator</artifactId>
             <version>5.5.0</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Testcontainers + PostgreSQL container -->
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>1.21.4</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.testcontainers/junit-jupiter -->
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>1.21.4</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+            <version>${flyway.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Поддержка PostgreSQL для Flyway -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+            <version>${flyway.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- PostgreSQL JDBC Driver -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.8</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

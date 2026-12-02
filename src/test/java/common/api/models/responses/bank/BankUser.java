@@ -14,10 +14,10 @@ import lombok.NoArgsConstructor;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class BankUser {
 
-    @JsonProperty
+
 
     private String id;
-    private String username;
+    @JsonProperty("username")private String userName;
     private String firstName;
     private String lastName;
     private String email;

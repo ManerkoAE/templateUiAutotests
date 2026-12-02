@@ -33,7 +33,7 @@ public class GetBankStatusTest extends ApiBaseTest {
         Response bankResponse = BankSteps.getBankStatus();
         Allure.step("Проверить статус код ответа", () -> {
             assertThat(bankResponse.statusCode())
-                    .withFailMessage("Система недоступна. Ожидали %d, а получили %d", bankResponse.getStatusCode(), HTTP_BAD_REQUEST)
+                    .withFailMessage("Ожидали %d, а получили %d", bankResponse.getStatusCode(), HTTP_BAD_REQUEST)
                     .isEqualTo(HTTP_OK);
         });
     }

@@ -13,7 +13,6 @@ import org.junit.jupiter.api.Test;
 import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
-
 import static java.net.HttpURLConnection.*;
 
 @Epic("Bank")
@@ -30,6 +29,7 @@ public class TakeUserIdTest {
     @DisplayName("GET /user/{id} возвращает того же пользователя, что и login")
     void getUserByIdReturnsSameUserAsLogin() {
 
+
         Response loginResponse = BankSteps.login(TestConfig.INSTANCE.bankLogin(), TestConfig.INSTANCE.bankPassword());
         BankUser fromLogin = loginResponse.as(BankUser.class);
         Response userResponse = BankSteps.getUserById(fromLogin.getId());
@@ -42,6 +42,7 @@ public class TakeUserIdTest {
                 softly.assertThat(fromGet)
                         .usingRecursiveComparison()
                         .ignoringFields("createdAt")
+                        .withFailMessage("Введены некорректные данные")
                         .isEqualTo(fromLogin);
             });
         });

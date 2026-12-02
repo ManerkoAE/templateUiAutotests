@@ -41,9 +41,9 @@ public class TakeUserId404Test {
             assertThat(userResponse.statusCode())
                     .withFailMessage("Пользователь не найден. Ожидали %s, получили %s", fromLogin.getId(), wrongId)
                     .isEqualTo(HTTP_NOT_FOUND);
-            SoftAssertions.assertSoftly(softly -> {
-                softly.assertThat(userResponse.jsonPath().getString("error")).isEqualTo("Пользователь не найден");
-            });
+            assertThat(userResponse.jsonPath().getString("error"))
+                    .withFailMessage("Ошибка.")
+                    .isEqualTo("Пользователь не найден");
         });
     }
 }

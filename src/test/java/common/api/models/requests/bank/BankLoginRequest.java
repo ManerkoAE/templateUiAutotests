@@ -1,5 +1,6 @@
 package common.api.models.requests.bank;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -12,6 +13,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class BankLoginRequest {
 
-    private String username;
+    @JsonProperty("username") private String userName;
     private String password;
 }

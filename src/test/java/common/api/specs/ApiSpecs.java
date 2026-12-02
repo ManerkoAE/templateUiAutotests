@@ -23,9 +23,6 @@ public final class ApiSpecs {
             .addFilters(FILTERS)
             .build();
 
-    private ApiSpecs() {
-    }
-
     public static RequestSpecification request() {
         return REQUEST;
     }
