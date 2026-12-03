@@ -19,7 +19,6 @@ public class BankSteps {
                 .userName(username)
                 .password(password)
                 .build();
-
         return given()
                 .spec(ApiSpecs.request())
                 .body(body)
@@ -29,7 +28,6 @@ public class BankSteps {
 
     @Step("Вызов метода /user/{id}")
     public static Response getUserById(String id) {
-
         return given()
                 .spec(ApiSpecs.request())
                 .pathParam("id", id)
@@ -38,6 +36,7 @@ public class BankSteps {
                 .then()
                 .extract().response();
     }
+
     @Step("Регистрация нового пользователя {0}")
     public static Response registerNewUser(String username, String password, String firstName, String lastName, String email) {
         BankRegisterRequest body = BankRegisterRequest.builder()
@@ -94,6 +93,7 @@ public class BankSteps {
                 .then()
                 .extract().response();
     }
+
     @Step("Вызов метода GET /api/bank/transactions/{userId}")
     public static Response getTransactions(String userId) {
         return given()

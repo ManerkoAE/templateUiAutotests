@@ -12,6 +12,8 @@ import org.aeonbits.owner.ConfigFactory;
 @Sources({"system:properties", "classpath:config.properties"})
 public interface TestConfig extends Config {
 
+    TestConfig INSTANCE = ConfigFactory.create(TestConfig.class);
+
     @Key("explicit.wait")
     @DefaultValue("10")
     int explicitWait();
@@ -57,5 +59,4 @@ public interface TestConfig extends Config {
     @DefaultValue("true")
     boolean clearReportDir();
 
-    TestConfig INSTANCE = ConfigFactory.create(TestConfig.class);
 }
