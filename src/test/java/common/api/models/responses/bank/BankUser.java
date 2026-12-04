@@ -15,9 +15,9 @@ import lombok.NoArgsConstructor;
 public class BankUser {
 
 
-
     private String id;
-    @JsonProperty("username")private String userName;
+    @JsonProperty("username")
+    private String userName;
     private String firstName;
     private String lastName;
     private String email;

@@ -9,31 +9,30 @@ import io.restassured.filter.log.ResponseLoggingFilter;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public final class ApiSpecs {
 
-    private static final List<Filter> FILTERS = createFilters();
+    private final List<Filter> FILTERS = createFilters();
 
-    private static final RequestSpecification REQUEST = new RequestSpecBuilder()
-            .setBaseUri(ApiConfig.INSTANCE.baseUrl())
-            .setBasePath(ApiConfig.INSTANCE.basePageApi())
-            .setContentType(ContentType.JSON)
-            .setAccept(ContentType.JSON)
-            .addFilters(FILTERS)
-            .build();
-
-    public static RequestSpecification request() {
-        return REQUEST;
+    public RequestSpecification request() {
+        return new RequestSpecBuilder()
+                .setBaseUri(ApiConfig.INSTANCE.baseUrl())
+                .setBasePath(ApiConfig.INSTANCE.basePageApi())
+                .setContentType(ContentType.JSON)
+                .setAccept(ContentType.JSON)
+                .addFilters(FILTERS)
+                .build();
     }
 
-    private static List<Filter> createFilters() {
+    private List<Filter> createFilters() {
+        List<Filter> filters = new ArrayList<>();
+        filters.add(new AllureRestAssured());
         if (ApiConfig.INSTANCE.apiLoggingEnabled()) {
-            return List.of(
-                    new RequestLoggingFilter(),
-                    new ResponseLoggingFilter(),
-                    new AllureRestAssured());
+            filters.add(new RequestLoggingFilter());
+            filters.add(new ResponseLoggingFilter());
         }
-        return List.of(new AllureRestAssured());
+        return filters;
     }
 }

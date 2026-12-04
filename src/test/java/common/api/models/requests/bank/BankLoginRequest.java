@@ -13,6 +13,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class BankLoginRequest {
 
-    @JsonProperty("username") private String userName;
+    @JsonProperty("username")
+    private String userName;
     private String password;
 }

@@ -12,7 +12,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class BankRegisterRequest {
 
-    @JsonProperty("username")  private String username;
+    @JsonProperty("username")
+    private String userName;
     private String password;
     private String firstName;
     private String lastName;

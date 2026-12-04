@@ -6,30 +6,35 @@ import common.api.models.requests.bank.BankRegisterRequest;
 import common.api.models.requests.bank.BankTransferRequest;
 import common.api.specs.ApiSpecs;
 import common.utils.TestData;
+import config.TestConfig;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
+
+import java.util.Locale;
 
 import static io.restassured.RestAssured.given;
 
 public class BankSteps {
 
+    private final ApiSpecs apiSpecs = new ApiSpecs();
+
     @Step("Вызов метода /login")
-    public static Response login(String username, String password) {
+    public Response login(String username, String password) {
         BankLoginRequest body = BankLoginRequest.builder()
                 .userName(username)
                 .password(password)
                 .build();
         return given()
-                .spec(ApiSpecs.request())
+                .spec(apiSpecs.request())
                 .body(body)
                 .when()
                 .post(Endpoint.LOGIN.path());
     }
 
     @Step("Вызов метода /user/{id}")
-    public static Response getUserById(String id) {
+    public Response getUserById(String id) {
         return given()
-                .spec(ApiSpecs.request())
+                .spec(apiSpecs.request())
                 .pathParam("id", id)
                 .when()
                 .get(Endpoint.USER.path())
@@ -38,16 +43,18 @@ public class BankSteps {
     }
 
     @Step("Регистрация нового пользователя {0}")
-    public static Response registerNewUser(String username, String password, String firstName, String lastName, String email) {
+    public Response registerNewUser() {
         BankRegisterRequest body = BankRegisterRequest.builder()
-                .username(username)
-                .password(password)
-                .firstName(firstName)
-                .lastName(lastName)
-                .email(email)
+                .userName(TestData.randomLogin())
+                .password(TestData.randomPassword())
+                .firstName(TestData.randomFirstName())
+                .lastName(TestData.randomLastName())
+                .email(TestData.toAsciiLatin(TestData.duplicateRandomFirstName()).toLowerCase(Locale.ROOT)
+                        + "." + TestData.toAsciiLatin(TestData.duplicateRandomLastName()).toLowerCase(Locale.ROOT)
+                        + "@mail.ru")
                 .build();
         return given()
-                .spec(ApiSpecs.request())
+                .spec(apiSpecs.request())
                 .body(body)
                 .when()
                 .post(Endpoint.REGISTER.path())
@@ -56,16 +63,36 @@ public class BankSteps {
     }
 
     @Step("Регистрация с некорректным email: {0}")
-    public static Response registerWithWrongEmail(String email) {
+    public Response registerWithWrongEmail(String email) {
         BankRegisterRequest body = BankRegisterRequest.builder()
-                .username(TestData.randomLogin())
+                .userName(TestData.randomLogin())
                 .password(TestData.randomPassword())
                 .firstName(TestData.randomFirstName())
                 .lastName(TestData.randomLastName())
                 .email(email)
                 .build();
         return given()
-                .spec(ApiSpecs.request())
+                .spec(apiSpecs.request())
+                .body(body)
+                .when()
+                .post(Endpoint.REGISTER.path())
+                .then()
+                .extract().response();
+    }
+
+    @Step("Регистрация  невалидными данными")
+    public Response registerWithWrongCredentials() {
+        BankRegisterRequest body = BankRegisterRequest.builder()
+                .userName(TestConfig.INSTANCE.bankLogin())
+                .password(TestData.randomPassword())
+                .firstName(TestData.randomFirstName())
+                .lastName(TestData.randomLastName())
+                .email(TestData.toAsciiLatin(TestData.duplicateRandomFirstName()).toLowerCase(Locale.ROOT)
+                        + "." + TestData.toAsciiLatin(TestData.duplicateRandomLastName()).toLowerCase(Locale.ROOT)
+                        + "@mail.ru")
+                .build();
+        return given()
+                .spec(apiSpecs.request())
                 .body(body)
                 .when()
                 .post(Endpoint.REGISTER.path())
@@ -74,9 +101,9 @@ public class BankSteps {
     }
 
     @Step("Вызов метода GET /api/bank/status")
-    public static Response getBankStatus() {
+    public Response getBankStatus() {
         return given()
-                .spec(ApiSpecs.request())
+                .spec(apiSpecs.request())
                 .when()
                 .get(Endpoint.STATUS.path())
                 .then()
@@ -84,9 +111,9 @@ public class BankSteps {
     }
 
     @Step("Вызов метода GET /api/bank/search?q={query}")
-    public static Response getSearchResults(String query) {
+    public Response getSearchResults(String query) {
         return given()
-                .spec(ApiSpecs.request())
+                .spec(apiSpecs.request())
                 .queryParam("q", query)
                 .when()
                 .get(Endpoint.SEARCH.path())
@@ -95,9 +122,9 @@ public class BankSteps {
     }
 
     @Step("Вызов метода GET /api/bank/transactions/{userId}")
-    public static Response getTransactions(String userId) {
+    public Response getTransactions(String userId) {
         return given()
-                .spec(ApiSpecs.request())
+                .spec(apiSpecs.request())
                 .pathParam("userId", userId)
                 .when()
                 .get(Endpoint.TRANSACTIONS.path())
@@ -106,7 +133,7 @@ public class BankSteps {
     }
 
     @Step("Создание нового перевода")
-    public static Response addNewTransfer(String fromUserId, String recipient, Double amount, boolean isAccountNumber) {
+    public Response addNewTransfer(String fromUserId, String recipient, Double amount, boolean isAccountNumber) {
         BankTransferRequest body = BankTransferRequest.builder()
                 .fromUserId(fromUserId)
                 .recipient(recipient)
@@ -114,7 +141,7 @@ public class BankSteps {
                 .isAccountNumber(isAccountNumber)
                 .build();
         return given()
-                .spec(ApiSpecs.request())
+                .spec(apiSpecs.request())
                 .body(body)
                 .when()
                 .post(Endpoint.TRANSFER.path())
@@ -123,9 +150,9 @@ public class BankSteps {
     }
 
     @Step("Вызов метода GET /api/bank/loan-products/standard")
-    public static Response getStandardLoanProduct() {
+    public Response getStandardLoanProduct() {
         return given()
-                .spec(ApiSpecs.request())
+                .spec(apiSpecs.request())
                 .when()
                 .get(Endpoint.STANDARD_LOAN_PRODUCT.path())
                 .then()

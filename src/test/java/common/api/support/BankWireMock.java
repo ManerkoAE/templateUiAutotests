@@ -1,10 +1,11 @@
 package common.api.support;
 
 import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
+import test.api.BaseApiTest;
 
 import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMockConfig;
 
-public final class BankWireMock {
+public final class BankWireMock extends BaseApiTest {
 
     private static final int STUB_PORT = 3002;
 
