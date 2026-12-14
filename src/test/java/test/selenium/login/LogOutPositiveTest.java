@@ -2,18 +2,18 @@ package test.selenium.login;
 
 import common.selenium.pages.BankPage;
 import common.selenium.pages.LoginPage;
-import io.qameta.allure.Description;
-import io.qameta.allure.Severity;
-import io.qameta.allure.SeverityLevel;
-import io.qameta.allure.Story;
+import io.qameta.allure.*;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import test.selenium.BaseAuthTest;
-
-import static org.assertj.core.api.Assertions.assertThat;
-
+@Epic("Bank")
+@Feature("Login")
 @Story("Выход из системы")
+@Tag("selenium-tests")
+@Tag("smoke")
 public class LogOutPositiveTest extends BaseAuthTest {
 
+    @Tag("s2.2")
     @Test
     @Description("Проверка успешного выхода авторизованного пользователя")
     @Severity(SeverityLevel.NORMAL)

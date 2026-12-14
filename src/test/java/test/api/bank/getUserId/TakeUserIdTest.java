@@ -21,6 +21,7 @@ import static java.net.HttpURLConnection.HTTP_OK;
 @Epic("Bank")
 @Feature("User")
 @Tag("smoke")
+@Tag("api-tests")
 @Story("Проверка наличия пользователя по ID")
 public class TakeUserIdTest extends BaseApiTest {
 

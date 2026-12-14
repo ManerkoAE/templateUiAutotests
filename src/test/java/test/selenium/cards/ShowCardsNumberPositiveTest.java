@@ -2,19 +2,21 @@ package test.selenium.cards;
 
 import common.selenium.pages.BankPage;
 import common.selenium.pages.bank.CardsPage;
-import io.qameta.allure.Allure;
-import io.qameta.allure.Description;
-import io.qameta.allure.Severity;
-import io.qameta.allure.SeverityLevel;
-import io.qameta.allure.Story;
+import io.qameta.allure.*;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import test.selenium.BaseAuthTest;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Epic("Bank")
+@Feature("Cards")
 @Story("Отображение карт после OTP")
+@Tag("selenium-tests")
+@Tag("smoke")
 public class ShowCardsNumberPositiveTest extends BaseAuthTest {
 
+    @Tag("s3")
     @Test
     @Description("Проверка отображения карт после прохождения OTP-верификации")
     @Severity(SeverityLevel.NORMAL)

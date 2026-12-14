@@ -4,6 +4,7 @@ import common.selenium.pages.LoginPage;
 import common.selenium.pages.RegistrationPage;
 import common.utils.TestData;
 import io.qameta.allure.*;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import test.selenium.BaseUiTest;
@@ -12,8 +13,14 @@ import java.util.Locale;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Epic("Bank")
+@Feature("Registration")
+@Story("Проверка валидации почты по домену")
+@Tag("selenium-tests")
+@Tag("regress")
 public class RegistrationDomainValueSourceTest extends BaseUiTest {
 
+    @Tag("s1.4")
     @ParameterizedTest(name = "Позитивный тест: Регистрация с доменом {0} завершается успешно")
     @Description("Проверка, что при использовании валидного email (разных доменов) регистрация завершается без ошибок")
     @Severity(SeverityLevel.NORMAL)

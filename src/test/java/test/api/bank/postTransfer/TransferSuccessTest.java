@@ -13,13 +13,17 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import test.api.BaseApiTest;
 
-import static common.utils.TestData.randomAmount;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.concurrent.ThreadLocalRandom;
+
 import static java.net.HttpURLConnection.HTTP_OK;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Bank")
 @Feature("User")
 @Story("Создание новой операции перевода средств")
+@Tag("api-tests")
 @Tag("smoke")
 public class TransferSuccessTest extends BaseApiTest {
 
@@ -28,17 +32,20 @@ public class TransferSuccessTest extends BaseApiTest {
 
     @Tag("7")
     @Test
-    @DisplayName("Создание нового трансфера: {0} → 200/201")
+    @DisplayName("Создание нового трансфера: 200/201")
     void addNewTransferSuccess() {
 
         String fromUserId = "adipisicing labore occaecat consectetur";
         String recipient = "nostrud anim esse";
-        Double amount = randomAmount();
+        // Double amount = randomAmount();
+        BigDecimal amount = BigDecimal.valueOf(
+                ThreadLocalRandom.current().nextDouble(100, 1000000.0)
+        ).setScale(1, RoundingMode.HALF_UP);
         boolean isAccountNumber = true;
         Response response = bankSteps.addNewTransfer(
                 fromUserId,
                 recipient,
-                amount,
+                amount.doubleValue(),
                 isAccountNumber);
 
         Allure.step("Проверить создание новой операции перевода средств", () -> {

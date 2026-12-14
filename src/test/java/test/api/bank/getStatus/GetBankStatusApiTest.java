@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Bank")
 @Feature("Status")
 @Story("Проверка статуса работы системы банка")
+@Tag("api-tests")
 @Tag("smoke")
 public class GetBankStatusApiTest extends BaseApiTest {
 

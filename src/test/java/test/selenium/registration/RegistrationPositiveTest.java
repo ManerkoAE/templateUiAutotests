@@ -5,14 +5,20 @@ import common.selenium.pages.LoginPage;
 import common.selenium.pages.RegistrationPage;
 import common.utils.TestData;
 import io.qameta.allure.*;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import test.selenium.BaseUiTest;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Epic("Bank")
+@Feature("Registration")
 @Story("Успешная регистрация нового пользователя")
+@Tag("selenium-tests")
+@Tag("smoke")
 public class RegistrationPositiveTest extends BaseUiTest {
 
+    @Tag("s1.1")
     @Test
     @Description("Проверка регистрации валидными данными")
     @Severity(SeverityLevel.NORMAL)

@@ -1,11 +1,10 @@
 package common.utils;
 
-import java.text.Normalizer;
-
 import com.ibm.icu.text.Transliterator;
 import io.qameta.allure.Step;
 import net.datafaker.Faker;
 
+import java.text.Normalizer;
 import java.util.Locale;
 
 public final class TestData {
@@ -95,5 +94,10 @@ public final class TestData {
         String result = lastPassword;
         lastPassword = null;
         return result;
+    }
+
+    @Step("Создание рандомного Id пользователя")
+    public static String randomId() {
+        return FAKER.regexify("[a-z0-9]{8}");
     }
 }

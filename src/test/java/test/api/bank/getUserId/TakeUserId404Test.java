@@ -3,6 +3,7 @@ package test.api.bank.getUserId;
 import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
 import common.api.models.responses.bank.BankUser;
 import common.api.support.BankWireMock;
+import common.utils.TestData;
 import config.TestConfig;
 import io.qameta.allure.Allure;
 import io.qameta.allure.Epic;
@@ -21,6 +22,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Bank")
 @Feature("User")
 @Story("Проверка наличия пользователя по ID (Пользователь не найден - 404)")
+@Tag("api-tests")
 @Tag("smoke")
 public class TakeUserId404Test extends BaseApiTest {
 
@@ -35,7 +37,7 @@ public class TakeUserId404Test extends BaseApiTest {
 
         BankUser fromLogin = bankSteps.login(TestConfig.INSTANCE.bankLogin(), TestConfig.INSTANCE.bankPassword())
                 .as(BankUser.class);
-        String wrongId = "dfdfdf";
+        String wrongId = TestData.randomId();
         Response userResponse = bankSteps.getUserById(wrongId);
         Allure.step("Проверить наличие пользователя по ID. Пользователь не найден(404)", () -> {
             assertThat(userResponse.statusCode())

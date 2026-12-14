@@ -5,10 +5,16 @@
   "request": {
     "method": "POST",
     "urlPathPattern": "/api/bank/login",
-     "bodyPatterns": [
-    { "matchesJsonPath": "$.username", "equalTo": "testuser" },
-    { "matchesJsonPath": "$.password", "equalTo": "password" }
-  ],
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": "$.username",
+        "equalTo": "testuser"
+      },
+      {
+        "matchesJsonPath": "$.password",
+        "equalTo": "password"
+      }
+    ],
     "headers": {
       "Content-Type": {
         "equalTo": "application/json"

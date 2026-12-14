@@ -12,9 +12,11 @@ import java.time.Duration;
 
 public final class DriverFactory {
 
+    private static final Dimension WINDOW_SIZE = new Dimension(1920, 1080);
+
     private DriverFactory() {
     }
-    private static final Dimension WINDOW_SIZE = new Dimension(1920, 1080);
+
     public static WebDriver createDriver() {
         Browser browser = Browser.from(TestConfig.INSTANCE.browser());
         boolean headless = TestConfig.INSTANCE.headless();

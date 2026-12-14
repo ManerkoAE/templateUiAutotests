@@ -21,13 +21,13 @@ public class RegistrationPage extends BasePage {
     private static final By REGISTER_BUTTON = By.cssSelector("[data-testid='register-submit']");
     private static final By REGISTER_ERROR = By.cssSelector("[data-testid='register-error']");
 
+    public RegistrationPage(WebDriver driver) {
+        super(driver);
+    }
+
     @Override
     protected PagePath path() {
         return PagePath.REGISTER;
-    }
-
-    public RegistrationPage(WebDriver driver) {
-        super(driver);
     }
 
     @Step("Заполнить форму регистрации")
@@ -41,7 +41,9 @@ public class RegistrationPage extends BasePage {
         SeleniumUtils.waitElementIsVisible(driver, REGISTER_BUTTON).click();
     }
 
-    /** Нативное сообщение HTML5-валидации у поля email (то, что видит пользователь). */
+    /**
+     * Нативное сообщение HTML5-валидации у поля email (то, что видит пользователь).
+     */
     @Step("Получить сообщение HTML5-валидации email")
     public String getEmailValidationMessage() {
         WebElement email = SeleniumUtils.waitElementIsVisible(driver, EMAIL_INPUT);
@@ -49,12 +51,15 @@ public class RegistrationPage extends BasePage {
                 .executeScript("return arguments[0].validationMessage;", email);
     }
 
-    /** Поле email блокирует отправку (HTML5)? */
+    /**
+     * Поле email блокирует отправку (HTML5)?
+     */
     public boolean isEmailInvalidByHtml5() {
         WebElement email = driver.findElement(EMAIL_INPUT);
         return !(Boolean) ((JavascriptExecutor) driver)
                 .executeScript("return arguments[0].checkValidity();", email);
     }
+
     @Step("Получить текст ошибки регистрации")
     public String getRegistrationErrorText() {
         return SeleniumUtils.waitElementIsVisible(driver, REGISTER_ERROR).getText();
@@ -66,7 +71,9 @@ public class RegistrationPage extends BasePage {
         return errors.isEmpty() ? null : errors.get(0).getText();
     }
 
-    /** Быстрая проверка «есть ли ошибка» без ожидания. */
+    /**
+     * Быстрая проверка «есть ли ошибка» без ожидания.
+     */
     public boolean isRegistrationErrorDisplayed() {
         return !driver.findElements(REGISTER_ERROR).isEmpty();
     }
