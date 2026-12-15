@@ -35,9 +35,9 @@ jobs:
       - name: Prepare Pages report
         if: always()
         run: |
-          mkdir -p pages
-          cp -a target/site/allure-maven-plugin/. pages/
-          cp pages/allure-maven.html pages/index.html
+          mkdir -p pages/allure-maven-plugin
+          cp -a target/site/allure-maven-plugin/. pages/allure-maven-plugin/
+          cp pages/allure-maven-plugin/index.html pages/index.html
 
       - name: Upload downloadable Allure report
         if: always()
@@ -84,4 +84,4 @@ jobs:
         uses: actions/deploy-pages@v5
 
       - name: Add report link to summary
-        run: echo "[Open API Allure report](${{ steps.deployment.outputs.page_url }})" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "[Open API Allure report](${{ steps.deployment.outputs.page_url }}allure-maven-plugin/index.html)" >> "$GITHUB_STEP_SUMMARY"
