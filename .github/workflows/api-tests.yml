@@ -35,9 +35,9 @@ jobs:
       - name: Prepare Pages report
         if: always()
         run: |
-          mkdir -p pages/api
-          cp -a target/site/allure-maven-plugin/. pages/api/
-          cp pages/api/allure-maven.html pages/api/index.html
+          mkdir -p pages
+          cp -a target/site/allure-maven-plugin/. pages/
+          cp pages/allure-maven.html pages/index.html
 
       - name: Upload downloadable Allure report
         if: always()
@@ -71,15 +71,6 @@ jobs:
           name: api-pages
           path: pages
 
-      - name: Download previously published Pages site
-        uses: dawidd6/action-download-artifact@v6
-        continue-on-error: true
-        with:
-          workflow: selenium-tests.yml
-          name: selenium-pages
-          path: pages
-          if_no_artifact_found: ignore
-
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
@@ -93,4 +84,4 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Add report link to summary
-        run: echo "[Open API Allure report](${{ steps.deployment.outputs.page_url }}api/index.html)" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "[Open API Allure report](${{ steps.deployment.outputs.page_url }})" >> "$GITHUB_STEP_SUMMARY"
