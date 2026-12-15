@@ -34,7 +34,9 @@
       "Content-Type": "application/json"
     },
     "bodyFileName": "post-api-bank-register-200.json",
-    "transformers": ["response-template"]
+    "transformers": [
+      "response-template"
+    ]
   },
   "metadata": {
     "operationId": "74a27540-9d1e-4a6b-a033-a50478a58514"

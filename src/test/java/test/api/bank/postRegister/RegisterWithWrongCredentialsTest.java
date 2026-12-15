@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Bank")
 @Feature("User")
 @Story("Проверка ввода некорректных(существующих) данных при регистрации")
+@Tag("api-tests")
 @Tag("smoke")
 public class RegisterWithWrongCredentialsTest extends BaseApiTest {
 

@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Bank")
 @Feature("User")
 @Story("Регистрация нового пользователя")
+@Tag("api-tests")
 @Tag("smoke")
 class RegisterNewUserPositiveTest extends BaseApiTest {
 

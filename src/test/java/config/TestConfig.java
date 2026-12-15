@@ -1,8 +1,6 @@
 package config;
 
 import org.aeonbits.owner.Config;
-import org.aeonbits.owner.Config.DefaultValue;
-import org.aeonbits.owner.Config.Key;
 import org.aeonbits.owner.Config.LoadPolicy;
 import org.aeonbits.owner.Config.LoadType;
 import org.aeonbits.owner.Config.Sources;
@@ -29,7 +27,7 @@ public interface TestConfig extends Config {
     String bankLogin();
 
     @Key("bank.userId")
-    String bankUserId();
+    String userId();
 
     @Key("bank.wrong.login")
     String bankWrongLogin();

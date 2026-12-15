@@ -23,6 +23,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Bank")
 @Feature("User")
 @Story("Проверка списка транзакций пользователя")
+@Tag("api-tests")
 @Tag("smoke")
 public class GetTransactionsUserIdTest extends BaseApiTest {
 

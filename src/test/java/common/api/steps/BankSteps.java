@@ -7,7 +7,9 @@ import common.api.models.requests.bank.BankTransferRequest;
 import common.api.specs.ApiSpecs;
 import common.utils.TestData;
 import config.TestConfig;
+import io.qameta.allure.Param;
 import io.qameta.allure.Step;
+import io.qameta.allure.model.Parameter;
 import io.restassured.response.Response;
 
 import java.util.Locale;
@@ -19,7 +21,9 @@ public class BankSteps {
     private final ApiSpecs apiSpecs = new ApiSpecs();
 
     @Step("Вызов метода /login")
-    public Response login(String username, String password) {
+    public Response login(
+            @Param(mode = Parameter.Mode.MASKED) String username,
+            @Param(mode = Parameter.Mode.MASKED) String password) {
         BankLoginRequest body = BankLoginRequest.builder()
                 .userName(username)
                 .password(password)

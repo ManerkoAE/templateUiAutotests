@@ -13,7 +13,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import test.api.BaseApiTest;
 
-import static common.utils.TestData.randomAmount;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.concurrent.ThreadLocalRandom;
+
 import static java.net.HttpURLConnection.HTTP_BAD_REQUEST;
 import static java.net.HttpURLConnection.HTTP_OK;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -21,6 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Bank")
 @Feature("User")
 @Story("Проверка некорректного перевода")
+@Tag("api-tests")
 @Tag("smoke")
 public class TransferBadRequestTest extends BaseApiTest {
 
@@ -34,12 +38,14 @@ public class TransferBadRequestTest extends BaseApiTest {
 
         String fromUserId = "testuset123";
         String wrongRecipient = "testuser456";
-        Double amount = randomAmount();
+        BigDecimal amount = BigDecimal.valueOf(
+                ThreadLocalRandom.current().nextDouble(100, 1000000.0)
+        ).setScale(1, RoundingMode.HALF_UP);
         boolean isAccountNumber = true;
         Response response = bankSteps.addNewTransfer(
                 fromUserId,
                 wrongRecipient,
-                amount,
+                amount.doubleValue(),
                 isAccountNumber);
 
         Allure.step("Проверить, что сервер вернул 400 Bad Request при некорректном получателе", () -> {

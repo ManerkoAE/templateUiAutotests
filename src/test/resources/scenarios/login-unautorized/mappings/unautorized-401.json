@@ -5,7 +5,6 @@
   "request": {
     "method": "POST",
     "urlPathPattern": "/api/bank/login",
-    
     "headers": {
       "Content-Type": {
         "equalTo": "application/json"

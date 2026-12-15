@@ -11,17 +11,16 @@ import static common.selenium.utils.SeleniumUtils.waitElementIsVisible;
 
 public class BankPage extends BasePage {
 
-    @Override
-    protected PagePath path() {
-        return PagePath.BANK;
-    }
-
     private static final By TOGGLE_CARD_DETAILS = By.cssSelector("[data-testid='toggle-card-details']");
     private static final By FAST_TRANSFER_BUTTON = By.partialLinkText("Fast transfer/Быстрый перевод");
     private static final By LOGOUT_BUTTON = By.cssSelector("[data-testid='logout-btn']");
-
     public BankPage(WebDriver driver) {
         super(driver);
+    }
+
+    @Override
+    protected PagePath path() {
+        return PagePath.BANK;
     }
 
     @Step("нажать кнопку Подробной информации о картах")
@@ -30,7 +29,9 @@ public class BankPage extends BasePage {
     }
 
     @Step("Нажать кнопку \"Быстрый перевод\"")
-    public void clickFastTransferButton() { waitElementIsVisible(driver, FAST_TRANSFER_BUTTON).click(); }
+    public void clickFastTransferButton() {
+        waitElementIsVisible(driver, FAST_TRANSFER_BUTTON).click();
+    }
 
     @Step("Проверить, что пользователь с email {email} залогинен")
     public boolean isUserLoggedIn(String email) {

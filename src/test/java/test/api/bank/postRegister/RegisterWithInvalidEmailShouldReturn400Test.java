@@ -16,6 +16,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Bank")
 @Feature("User")
 @Story("Проверка ввода невалидной почты при регистрации")
+@Tag("api-tests")
 @Tag("smoke")
 @Disabled("DEF-1234: API принимает некорректный email (ожидался 400 INVALID_EMAIL). Баг заведён 2026-11-01")
 @Link("https://jira.example.com/browse/DEF-1234")

@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Bank")
 @Feature("User")
+@Tag("api-tests")
 @Tag("smoke")
 @Story("Пользователь не авторизован")
 class BankLoginNegativeTest extends BaseApiTest {
