@@ -37,7 +37,19 @@ jobs:
         run: |
           mkdir -p pages/allure-maven-plugin
           cp -a target/site/allure-maven-plugin/. pages/allure-maven-plugin/
-          cp pages/allure-maven-plugin/index.html pages/index.html
+          cat > pages/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8">
+              <meta http-equiv="refresh" content="0; url=allure-maven-plugin/">
+              <title>API Allure Report</title>
+            </head>
+            <body>
+              <p><a href="allure-maven-plugin/">Open API Allure report</a></p>
+            </body>
+          </html>
+          EOF
 
       - name: Upload downloadable Allure report
         if: always()
