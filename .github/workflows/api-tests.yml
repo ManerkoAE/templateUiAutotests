@@ -1,0 +1,45 @@
+name: API Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  api-tests:
+    name: Run API Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Run API tests
+        run: mvn -B clean test -Dgroups=api-tests
+
+      - name: Generate Allure report
+        if: always()
+        run: mvn -B allure:report
+
+      - name: Upload Allure report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-allure-report
+          path: target/site/allure-maven-plugin/
+          if-no-files-found: ignore
+
+      - name: Add report link to summary
+        if: always()
+        run: echo 'Allure HTML отчет доступен в артефактах запуска:**api-allure-report**.' >> "$GITHUB_STEP_SUMMARY"
