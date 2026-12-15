@@ -16,30 +16,81 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
 
       - name: Run Selenium tests
-        run: mvn -B clean test -Dgroups=selenium-tests
+        run: mvn -B clean test -Dgroups=selenium-tests -Dheadless=true
 
       - name: Generate Allure report
         if: always()
         run: mvn -B allure:report
 
-      - name: Upload Allure report
+      - name: Prepare Pages report
         if: always()
-        uses: actions/upload-artifact@v4
+        run: |
+          mkdir -p pages/selenium
+          cp -a target/site/allure-maven-plugin/. pages/selenium/
+          cp pages/selenium/allure-maven.html pages/selenium/index.html
+
+      - name: Upload downloadable Allure report
+        if: always()
+        uses: actions/upload-artifact@v7
         with:
           name: selenium-allure-report
           path: target/site/allure-maven-plugin/
-          if-no-files-found: ignore
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: selenium-pages
+          path: pages/
+
+  deploy-pages:
+    name: Publish Selenium report to GitHub Pages
+    needs: selenium-tests
+    if: github.event_name != 'pull_request' && always() && needs.selenium-tests.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download current Pages site
+        uses: actions/download-artifact@v8
+        with:
+          name: selenium-pages
+          path: pages
+
+      - name: Download previously published Pages site
+        uses: dawidd6/action-download-artifact@v6
+        continue-on-error: true
+        with:
+          workflow: api-tests.yml
+          name: api-pages
+          path: pages
+          if_no_artifact_found: ignore
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
       - name: Add report link to summary
-        if: always()
-        run: echo 'Allure HTML отчет доступен в артефактах запуска:**selenium-allure-report**.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Selenium Allure report:${{ steps.deployment.outputs.page_url }}selenium/" >> "$GITHUB_STEP_SUMMARY"
