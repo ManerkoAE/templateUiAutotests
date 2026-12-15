@@ -93,4 +93,4 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Add report link to summary
-        run: echo "API Allure report:${{ steps.deployment.outputs.page_url }}api/" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "[Open API Allure report](${{ steps.deployment.outputs.page_url }}api/index.html)" >> "$GITHUB_STEP_SUMMARY"

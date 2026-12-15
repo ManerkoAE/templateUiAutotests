@@ -93,4 +93,4 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Add report link to summary
-        run: echo "Selenium Allure report:${{ steps.deployment.outputs.page_url }}selenium/" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "[Open Selenium Allure report](${{ steps.deployment.outputs.page_url }}selenium/index.html)" >> "$GITHUB_STEP_SUMMARY"
