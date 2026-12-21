@@ -33,11 +33,10 @@ public class RegistrationDomainValueSourceTest extends BaseUiTest {
             "outlook.com"
     })
     void registrationWithValidDomainShouldSucceed(String domain) {
-// 1) Сгенерировали и запомнили имя/фамилию
+
         String firstName = TestData.randomFirstName();
         String lastName = TestData.randomLastName();
 
-        // 2) Из тех же самых имён собираем email, транслитерируя в ASCII
         String email = TestData.toAsciiLatin(TestData.duplicateRandomFirstName()).toLowerCase(Locale.ROOT)
                 + "." + TestData.toAsciiLatin(TestData.duplicateRandomLastName()).toLowerCase(Locale.ROOT)
                 + "@" + domain;
@@ -52,10 +51,9 @@ public class RegistrationDomainValueSourceTest extends BaseUiTest {
                 firstName,
                 lastName,
                 email,
-                "user_" + System.nanoTime(),          // login
+                "user_" + System.nanoTime(),
                 TestData.randomPassword(),
-                TestData.confirmRandomPassword()
-        );
+                TestData.confirmRandomPassword());
 
         Allure.step("Проверка успеха регистрации", () -> {
             assertThat(registrationPage.getRegistrationErrorTextOrNull())
