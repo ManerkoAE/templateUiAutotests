@@ -41,9 +41,6 @@ public class RegistrationPage extends BasePage {
         SeleniumUtils.waitElementIsVisible(driver, REGISTER_BUTTON).click();
     }
 
-    /**
-     * Нативное сообщение HTML5-валидации у поля email (то, что видит пользователь).
-     */
     @Step("Получить сообщение HTML5-валидации email")
     public String getEmailValidationMessage() {
         WebElement email = SeleniumUtils.waitElementIsVisible(driver, EMAIL_INPUT);
@@ -51,9 +48,6 @@ public class RegistrationPage extends BasePage {
                 .executeScript("return arguments[0].validationMessage;", email);
     }
 
-    /**
-     * Поле email блокирует отправку (HTML5)?
-     */
     public boolean isEmailInvalidByHtml5() {
         WebElement email = driver.findElement(EMAIL_INPUT);
         return !(Boolean) ((JavascriptExecutor) driver)
@@ -71,9 +65,6 @@ public class RegistrationPage extends BasePage {
         return errors.isEmpty() ? null : errors.get(0).getText();
     }
 
-    /**
-     * Быстрая проверка «есть ли ошибка» без ожидания.
-     */
     public boolean isRegistrationErrorDisplayed() {
         return !driver.findElements(REGISTER_ERROR).isEmpty();
     }

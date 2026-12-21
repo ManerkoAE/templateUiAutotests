@@ -19,9 +19,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Tag("regress")
 public class RegistrationEmailEnumSourceTest extends BaseUiTest {
 
-    /**
-     * Email, соответствующий типу ошибки.
-     */
     private static String emailFor(InvalidEmail type) {
         return switch (type) {
             case NO_AT_SYMBOL -> "userdomain.com";
@@ -54,17 +51,14 @@ public class RegistrationEmailEnumSourceTest extends BaseUiTest {
                 email,
                 "user_" + System.nanoTime(),
                 TestData.randomPassword(),
-                TestData.confirmRandomPassword()
-        );
+                TestData.confirmRandomPassword());
 
         Allure.step("Проверка сообщения об ошибке", () -> {
             String customMessage = registrationPage.getRegistrationErrorTextOrNull();
             String nativeMessage = registrationPage.getEmailValidationMessage();
 
-            // При HTML5-валидации кастомный блок не появится — берём нативное сообщение браузера
             String actual = customMessage != null ? customMessage : nativeMessage;
 
-            // 1) Кладём в Allure то, что реально видит пользователь
             Allure.addAttachment(
                     "Сообщение об ошибке для " + errorType,
                     "text/plain",
@@ -72,10 +66,8 @@ public class RegistrationEmailEnumSourceTest extends BaseUiTest {
                             "Серверное сообщение: " + (customMessage == null
                             ? "<не появилось — форма заблокирована HTML5>"
                             : "'" + customMessage + "'") + "\n" +
-                            "Нативное сообщение браузера: '" + nativeMessage + "'"
-            );
+                            "Нативное сообщение браузера: '" + nativeMessage + "'");
 
-            // 2) Проверяем только то, что сообщение вообще есть (ловим регресс «валидация пропала»)
             assertThat(actual)
                     .as(() -> String.format(
                             "Ожидали сообщение для %s ('%s'), но ни серверное, ни нативное не появилось. " +
